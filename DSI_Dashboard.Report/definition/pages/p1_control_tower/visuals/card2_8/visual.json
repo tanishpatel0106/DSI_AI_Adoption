@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "card2_8",
+  "position": {
+    "x": 438,
+    "y": 8,
+    "z": 2,
+    "height": 110,
+    "width": 205,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "financials_quarterly"
+                    }
+                  },
+                  "Property": "Revenue ROI (net)"
+                }
+              },
+              "queryRef": "financials_quarterly.Revenue ROI (net)",
+              "nativeQueryRef": "Revenue ROI (net)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,56 @@
+table dim_quarter
+
+	column quarter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column quarter_index
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: quarter_index
+
+	column year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter_num
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: quarter_num
+
+	column quarter_start_date
+		dataType: string
+		summarizeBy: none
+		sourceColumn: quarter_start_date
+
+	column phase
+		dataType: string
+		summarizeBy: none
+		sourceColumn: phase
+
+	column authorization_amount
+		dataType: double
+		summarizeBy: none
+		sourceColumn: authorization_amount
+
+	column data_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: data_type
+
+	column is_payback_quarter
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_payback_quarter
+
+	partition dim_quarter = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\\dim_quarter.csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Promoted,{{"quarter", type text}, {"quarter_index", Int64.Type}, {"year", Int64.Type}, {"quarter_num", Int64.Type}, {"quarter_start_date", type text}, {"phase", type text}, {"authorization_amount", type number}, {"data_type", type text}, {"is_payback_quarter", type logical}})
+			in
+			    Typed

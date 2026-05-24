@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p4_table",
+  "position": {
+    "x": 508,
+    "y": 140,
+    "z": 11,
+    "height": 540,
+    "width": 760,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_quarter"
+                    }
+                  },
+                  "Property": "quarter"
+                }
+              },
+              "queryRef": "dim_quarter.quarter",
+              "nativeQueryRef": "quarter"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "roadmap"
+                    }
+                  },
+                  "Property": "workstream"
+                }
+              },
+              "queryRef": "roadmap.workstream",
+              "nativeQueryRef": "workstream"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "roadmap"
+                    }
+                  },
+                  "Property": "initiative"
+                }
+              },
+              "queryRef": "roadmap.initiative",
+              "nativeQueryRef": "initiative"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "roadmap"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "roadmap.status",
+              "nativeQueryRef": "status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "roadmap"
+                    }
+                  },
+                  "Property": "gate"
+                }
+              },
+              "queryRef": "roadmap.gate",
+              "nativeQueryRef": "gate"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

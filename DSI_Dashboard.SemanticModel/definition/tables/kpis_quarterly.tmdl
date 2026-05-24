@@ -1,0 +1,71 @@
+table kpis_quarterly
+
+	column quarter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column quarter_index
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: quarter_index
+
+	column workstream
+		dataType: string
+		summarizeBy: none
+		sourceColumn: workstream
+
+	column kpi_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: kpi_name
+
+	column unit
+		dataType: string
+		summarizeBy: none
+		sourceColumn: unit
+
+	column direction
+		dataType: string
+		summarizeBy: none
+		sourceColumn: direction
+
+	column baseline_value
+		dataType: double
+		summarizeBy: none
+		sourceColumn: baseline_value
+
+	column final_target
+		dataType: double
+		summarizeBy: none
+		sourceColumn: final_target
+
+	column period_target
+		dataType: double
+		summarizeBy: none
+		sourceColumn: period_target
+
+	column actual_value
+		dataType: double
+		summarizeBy: none
+		sourceColumn: actual_value
+
+	column gate_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: gate_status
+
+	column data_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: data_type
+
+	partition kpis_quarterly = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\\kpis_quarterly.csv"),[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Promoted,{{"quarter", type text}, {"quarter_index", Int64.Type}, {"workstream", type text}, {"kpi_name", type text}, {"unit", type text}, {"direction", type text}, {"baseline_value", type number}, {"final_target", type number}, {"period_target", type number}, {"actual_value", type number}, {"gate_status", type text}, {"data_type", type text}})
+			in
+			    Typed

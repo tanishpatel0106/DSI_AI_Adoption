@@ -1,0 +1,29 @@
+quarter,quarter_index,workstream,initiative,owner,gate,planned_spend,completion_pct,status
+Y1 Q1,1,Forecasting & Pricing,CDP + identity graph live; Feast/Snowflake uplift,Platform Pod,Data foundation production-ready,0.055,100.0,Complete
+Y1 Q1,1,Forecasting & Pricing,"Pricing model v1 (log-log elasticity, PyMC)",Pricing Pod,Elasticity MVP,0.055,100.0,Complete
+Y1 Q1,1,Trend Detection,"Trend signal ingestion (Trends, Reddit, reviews)",Trends Pod,Signal pipeline online,0.06,100.0,Complete
+Y1 Q1,1,Customer Experience,Semantic search POC; enable query logging,CX Pod,Search POC,0.05,100.0,Complete
+Y1 Q2,2,Forecasting & Pricing,NOAA weather pipeline; LightGBM residual model,Pricing Pod,Wave-1 MAPE <=18%,0.13,100.0,Complete
+Y1 Q2,2,Personalisation,Customer segments (RFM/k-means) + email journeys,Personalisation Pod,6-8 CRM segments,0.13,100.0,Complete
+Y1 Q2,2,Trend Detection,Trend alerts + merchandiser review queue (BERTopic v1),Trends Pod,Merch review UI,0.08,100.0,Complete
+Y1 Q2,2,Customer Experience,Feedback intelligence + multi-agent routing,CX Pod,Gate: ticket deflection live,0.08,100.0,Complete
+Y1 Q3,3,Forecasting & Pricing,"Dynamic pricing pilot (~30-SKU, human-in-loop)",Pricing Pod,Gate 1: production lift verified,0.14,100.0,Complete
+Y1 Q3,3,Personalisation,Recommendations v1 (ALS/item2vec),Personalisation Pod,Reco carousels live,0.065,100.0,Complete
+Y1 Q3,3,Personalisation,CLTV model (BG/NBD) + offer targeting,Personalisation Pod,CLTV scoring,0.065,100.0,Complete
+Y1 Q3,3,Customer Experience,Cart recovery (DeepHit) + RAG support bot,CX Pod,3-stage recovery live,0.08,100.0,Complete
+Y1 Q4,4,Forecasting & Pricing,MLOps monitoring (Evidently) live,Platform Pod,Drift monitoring,0.12,100.0,Complete
+Y1 Q4,4,Personalisation,Session-based recs (GRU4Rec); uplift scoring,Personalisation Pod,Uplift offers,0.11,100.0,Complete
+Y1 Q4,4,Customer Experience,VoC closed loop to ops/buying,CX Pod,VoC -> JIRA loop,0.09,100.0,Complete
+Y2 Q1,5,Forecasting & Pricing,Full price + promo joint optimisation (LinUCB),Pricing Pod,Gate 2: Wave-2 go/no-go,0.12,25.0,In Progress
+Y2 Q1,5,Customer Experience,Personalised search ranker,CX Pod,Ranker v2,0.15,40.0,In Progress
+Y2 Q1,5,Personalisation,Loyalty tier launch,Personalisation Pod,Loyalty live,0.24,30.0,In Progress
+Y2 Q1,5,Trend Detection,"Trend pipeline v2 (+IG, +TikTok)",Trends Pod,Multi-platform,0.08,20.0,In Progress
+Y2 Q2,6,Personalisation,Two-tower recommendation ranker,Personalisation Pod,Two-tower live,0.125,0.0,Planned
+Y2 Q2,6,Personalisation,Paid-media audience personalisation,Personalisation Pod,Lookalike audiences,0.125,0.0,Planned
+Y2 Q2,6,Customer Experience,Support assistant v2,CX Pod,Assistant v2,0.16,0.0,Planned
+Y2 Q3,7,Personalisation,Bundle + cross-sell recommendations,Personalisation Pod,Cross-sell live,0.13,0.0,Planned
+Y2 Q3,7,Personalisation,Bandit-driven offer selection,Personalisation Pod,Bandit offers,0.13,0.0,Planned
+Y2 Q3,7,Customer Experience,CX intelligence v2,CX Pod,CX intel v2,0.15,0.0,Planned
+Y2 Q4,8,Forecasting & Pricing,TFT forecast v2; multi-head consolidation,Pricing Pod,Full target <=14% MAPE,0.06,0.0,Planned
+Y2 Q4,8,Forecasting & Pricing,Full-stack review; model refresh; plan Y3,Platform Pod,Production maturity,0.06,0.0,Planned
+Y2 Q4,8,Trend Detection,Scale winning workstreams; case-study publish,Trends Pod,Wave-3 NPV realized,0.07,0.0,Planned

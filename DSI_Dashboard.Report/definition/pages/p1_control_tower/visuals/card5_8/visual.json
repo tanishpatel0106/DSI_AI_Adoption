@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "card5_8",
+  "position": {
+    "x": 1077,
+    "y": 8,
+    "z": 5,
+    "height": 110,
+    "width": 205,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "financials_quarterly"
+                    }
+                  },
+                  "Property": "Payback Quarter"
+                }
+              },
+              "queryRef": "financials_quarterly.Payback Quarter",
+              "nativeQueryRef": "Payback Quarter"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

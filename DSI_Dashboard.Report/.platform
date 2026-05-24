@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "DSI_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d409d97d-3478-4044-b5d9-9a1ffdb73176"
+  }
+}

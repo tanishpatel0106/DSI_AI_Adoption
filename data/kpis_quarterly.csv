@@ -1,0 +1,129 @@
+quarter,quarter_index,workstream,kpi_name,unit,direction,baseline_value,final_target,period_target,actual_value,gate_status,data_type
+Y1 Q1,1,Forecasting & Pricing,SKU-week Forecast MAPE,%,lower,32.0,14.0,32.0,32.1,Amber,Actual
+Y1 Q2,2,Forecasting & Pricing,SKU-week Forecast MAPE,%,lower,32.0,14.0,27.3,26.6,Green,Actual
+Y1 Q3,3,Forecasting & Pricing,SKU-week Forecast MAPE,%,lower,32.0,14.0,22.7,22.4,Green,Actual
+Y1 Q4,4,Forecasting & Pricing,SKU-week Forecast MAPE,%,lower,32.0,14.0,18.0,17.8,Green,Actual
+Y2 Q1,5,Forecasting & Pricing,SKU-week Forecast MAPE,%,lower,32.0,14.0,17.0,16.6,Green,Forecast
+Y2 Q2,6,Forecasting & Pricing,SKU-week Forecast MAPE,%,lower,32.0,14.0,16.0,15.5,Green,Forecast
+Y2 Q3,7,Forecasting & Pricing,SKU-week Forecast MAPE,%,lower,32.0,14.0,15.0,14.6,Green,Forecast
+Y2 Q4,8,Forecasting & Pricing,SKU-week Forecast MAPE,%,lower,32.0,14.0,14.0,13.9,Green,Forecast
+Y1 Q1,1,Forecasting & Pricing,Gross Margin,%,higher,34.0,37.0,34.0,34.1,Green,Actual
+Y1 Q2,2,Forecasting & Pricing,Gross Margin,%,higher,34.0,37.0,34.0,34.2,Green,Actual
+Y1 Q3,3,Forecasting & Pricing,Gross Margin,%,higher,34.0,37.0,34.8,33.9,Amber,Actual
+Y1 Q4,4,Forecasting & Pricing,Gross Margin,%,higher,34.0,37.0,35.5,34.6,Amber,Actual
+Y2 Q1,5,Forecasting & Pricing,Gross Margin,%,higher,34.0,37.0,35.9,35.4,Amber,Forecast
+Y2 Q2,6,Forecasting & Pricing,Gross Margin,%,higher,34.0,37.0,36.2,36.1,Amber,Forecast
+Y2 Q3,7,Forecasting & Pricing,Gross Margin,%,higher,34.0,37.0,36.6,36.2,Amber,Forecast
+Y2 Q4,8,Forecasting & Pricing,Gross Margin,%,higher,34.0,37.0,37.0,36.1,Amber,Forecast
+Y1 Q1,1,Forecasting & Pricing,Regional Stockout Rate,%,lower,9.1,4.5,9.1,9.1,Green,Actual
+Y1 Q2,2,Forecasting & Pricing,Regional Stockout Rate,%,lower,9.1,4.5,9.1,9.1,Green,Actual
+Y1 Q3,3,Forecasting & Pricing,Regional Stockout Rate,%,lower,9.1,4.5,7.8,7.8,Green,Actual
+Y1 Q4,4,Forecasting & Pricing,Regional Stockout Rate,%,lower,9.1,4.5,6.5,6.5,Green,Actual
+Y2 Q1,5,Forecasting & Pricing,Regional Stockout Rate,%,lower,9.1,4.5,6.0,5.9,Green,Forecast
+Y2 Q2,6,Forecasting & Pricing,Regional Stockout Rate,%,lower,9.1,4.5,5.5,5.4,Green,Forecast
+Y2 Q3,7,Forecasting & Pricing,Regional Stockout Rate,%,lower,9.1,4.5,5.0,4.9,Green,Forecast
+Y2 Q4,8,Forecasting & Pricing,Regional Stockout Rate,%,lower,9.1,4.5,4.5,4.5,Green,Forecast
+Y1 Q1,1,Forecasting & Pricing,Competitor Price Lag (median),days,lower,21.0,0.5,21.0,21.1,Amber,Actual
+Y1 Q2,2,Forecasting & Pricing,Competitor Price Lag (median),days,lower,21.0,0.5,14.7,14.3,Green,Actual
+Y1 Q3,3,Forecasting & Pricing,Competitor Price Lag (median),days,lower,21.0,0.5,8.3,8.2,Green,Actual
+Y1 Q4,4,Forecasting & Pricing,Competitor Price Lag (median),days,lower,21.0,0.5,2.0,2.0,Green,Actual
+Y2 Q1,5,Forecasting & Pricing,Competitor Price Lag (median),days,lower,21.0,0.5,1.6,1.6,Green,Forecast
+Y2 Q2,6,Forecasting & Pricing,Competitor Price Lag (median),days,lower,21.0,0.5,1.2,1.2,Green,Forecast
+Y2 Q3,7,Forecasting & Pricing,Competitor Price Lag (median),days,lower,21.0,0.5,0.9,0.9,Green,Forecast
+Y2 Q4,8,Forecasting & Pricing,Competitor Price Lag (median),days,lower,21.0,0.5,0.5,0.5,Green,Forecast
+Y1 Q1,1,Trend Detection,Trend Detection Precision (4-wk),%,higher,35.0,62.0,35.0,35.1,Green,Actual
+Y1 Q2,2,Trend Detection,Trend Detection Precision (4-wk),%,higher,35.0,62.0,40.7,35.2,Red,Actual
+Y1 Q3,3,Trend Detection,Trend Detection Precision (4-wk),%,higher,35.0,62.0,46.3,39.5,Red,Actual
+Y1 Q4,4,Trend Detection,Trend Detection Precision (4-wk),%,higher,35.0,62.0,52.0,44.2,Red,Actual
+Y2 Q1,5,Trend Detection,Trend Detection Precision (4-wk),%,higher,35.0,62.0,54.5,47.0,Red,Forecast
+Y2 Q2,6,Trend Detection,Trend Detection Precision (4-wk),%,higher,35.0,62.0,57.0,49.7,Red,Forecast
+Y2 Q3,7,Trend Detection,Trend Detection Precision (4-wk),%,higher,35.0,62.0,59.5,51.4,Red,Forecast
+Y2 Q4,8,Trend Detection,Trend Detection Precision (4-wk),%,higher,35.0,62.0,62.0,52.7,Red,Forecast
+Y1 Q1,1,Trend Detection,Trends Detected / week,count,higher,0.5,12.0,0.5,0.5,Green,Actual
+Y1 Q2,2,Trend Detection,Trends Detected / week,count,higher,0.5,12.0,2.0,2.0,Green,Actual
+Y1 Q3,3,Trend Detection,Trends Detected / week,count,higher,0.5,12.0,3.5,3.5,Green,Actual
+Y1 Q4,4,Trend Detection,Trends Detected / week,count,higher,0.5,12.0,5.0,4.9,Amber,Actual
+Y2 Q1,5,Trend Detection,Trends Detected / week,count,higher,0.5,12.0,6.8,6.8,Green,Forecast
+Y2 Q2,6,Trend Detection,Trends Detected / week,count,higher,0.5,12.0,8.5,8.6,Green,Forecast
+Y2 Q3,7,Trend Detection,Trends Detected / week,count,higher,0.5,12.0,10.2,10.3,Green,Forecast
+Y2 Q4,8,Trend Detection,Trends Detected / week,count,higher,0.5,12.0,12.0,11.9,Amber,Forecast
+Y1 Q1,1,Trend Detection,Trend Detection Lead Time (median),days,lower,8.8,3.2,8.8,8.8,Green,Actual
+Y1 Q2,2,Trend Detection,Trend Detection Lead Time (median),days,lower,8.8,3.2,7.7,8.0,Amber,Actual
+Y1 Q3,3,Trend Detection,Trend Detection Lead Time (median),days,lower,8.8,3.2,6.6,7.0,Amber,Actual
+Y1 Q4,4,Trend Detection,Trend Detection Lead Time (median),days,lower,8.8,3.2,5.5,5.8,Amber,Actual
+Y2 Q1,5,Trend Detection,Trend Detection Lead Time (median),days,lower,8.8,3.2,4.9,5.2,Amber,Forecast
+Y2 Q2,6,Trend Detection,Trend Detection Lead Time (median),days,lower,8.8,3.2,4.3,4.5,Amber,Forecast
+Y2 Q3,7,Trend Detection,Trend Detection Lead Time (median),days,lower,8.8,3.2,3.8,3.9,Amber,Forecast
+Y2 Q4,8,Trend Detection,Trend Detection Lead Time (median),days,lower,8.8,3.2,3.2,3.4,Amber,Forecast
+Y1 Q1,1,Personalisation,12-Month Repeat Rate,%,higher,32.0,42.0,32.0,32.1,Green,Actual
+Y1 Q2,2,Personalisation,12-Month Repeat Rate,%,higher,32.0,42.0,33.3,33.5,Green,Actual
+Y1 Q3,3,Personalisation,12-Month Repeat Rate,%,higher,32.0,42.0,34.7,34.4,Amber,Actual
+Y1 Q4,4,Personalisation,12-Month Repeat Rate,%,higher,32.0,42.0,36.0,35.6,Amber,Actual
+Y2 Q1,5,Personalisation,12-Month Repeat Rate,%,higher,32.0,42.0,37.5,37.6,Green,Forecast
+Y2 Q2,6,Personalisation,12-Month Repeat Rate,%,higher,32.0,42.0,39.0,39.5,Green,Forecast
+Y2 Q3,7,Personalisation,12-Month Repeat Rate,%,higher,32.0,42.0,40.5,40.7,Green,Forecast
+Y2 Q4,8,Personalisation,12-Month Repeat Rate,%,higher,32.0,42.0,42.0,41.6,Amber,Forecast
+Y1 Q1,1,Personalisation,Reco-Attributed Revenue,%,higher,8.0,22.0,8.0,8.0,Green,Actual
+Y1 Q2,2,Personalisation,Reco-Attributed Revenue,%,higher,8.0,22.0,8.0,8.0,Green,Actual
+Y1 Q3,3,Personalisation,Reco-Attributed Revenue,%,higher,8.0,22.0,11.0,11.3,Green,Actual
+Y1 Q4,4,Personalisation,Reco-Attributed Revenue,%,higher,8.0,22.0,14.0,14.4,Green,Actual
+Y2 Q1,5,Personalisation,Reco-Attributed Revenue,%,higher,8.0,22.0,16.0,16.7,Green,Forecast
+Y2 Q2,6,Personalisation,Reco-Attributed Revenue,%,higher,8.0,22.0,18.0,18.9,Green,Forecast
+Y2 Q3,7,Personalisation,Reco-Attributed Revenue,%,higher,8.0,22.0,20.0,20.9,Green,Forecast
+Y2 Q4,8,Personalisation,Reco-Attributed Revenue,%,higher,8.0,22.0,22.0,22.7,Green,Forecast
+Y1 Q1,1,Personalisation,CLTV Index,index,higher,100.0,135.0,100.0,100.4,Green,Actual
+Y1 Q2,2,Personalisation,CLTV Index,index,higher,100.0,135.0,100.0,100.5,Green,Actual
+Y1 Q3,3,Personalisation,CLTV Index,index,higher,100.0,135.0,109.0,108.1,Amber,Actual
+Y1 Q4,4,Personalisation,CLTV Index,index,higher,100.0,135.0,118.0,116.7,Amber,Actual
+Y2 Q1,5,Personalisation,CLTV Index,index,higher,100.0,135.0,122.2,122.6,Green,Forecast
+Y2 Q2,6,Personalisation,CLTV Index,index,higher,100.0,135.0,126.5,128.0,Green,Forecast
+Y2 Q3,7,Personalisation,CLTV Index,index,higher,100.0,135.0,130.8,131.3,Green,Forecast
+Y2 Q4,8,Personalisation,CLTV Index,index,higher,100.0,135.0,135.0,133.7,Amber,Forecast
+Y1 Q1,1,Personalisation,Churn Model AUC,auc,higher,0.5,0.8,0.5,0.502,Green,Actual
+Y1 Q2,2,Personalisation,Churn Model AUC,auc,higher,0.5,0.8,0.5,0.502,Green,Actual
+Y1 Q3,3,Personalisation,Churn Model AUC,auc,higher,0.5,0.8,0.62,0.615,Amber,Actual
+Y1 Q4,4,Personalisation,Churn Model AUC,auc,higher,0.5,0.8,0.74,0.732,Amber,Actual
+Y2 Q1,5,Personalisation,Churn Model AUC,auc,higher,0.5,0.8,0.755,0.757,Green,Forecast
+Y2 Q2,6,Personalisation,Churn Model AUC,auc,higher,0.5,0.8,0.77,0.779,Green,Forecast
+Y2 Q3,7,Personalisation,Churn Model AUC,auc,higher,0.5,0.8,0.785,0.788,Green,Forecast
+Y2 Q4,8,Personalisation,Churn Model AUC,auc,higher,0.5,0.8,0.8,0.792,Amber,Forecast
+Y1 Q1,1,Personalisation,Conversion Rate (CVR),%,higher,3.0,4.2,3.0,3.0,Green,Actual
+Y1 Q2,2,Personalisation,Conversion Rate (CVR),%,higher,3.0,4.2,3.2,3.2,Green,Actual
+Y1 Q3,3,Personalisation,Conversion Rate (CVR),%,higher,3.0,4.2,3.4,3.3,Amber,Actual
+Y1 Q4,4,Personalisation,Conversion Rate (CVR),%,higher,3.0,4.2,3.6,3.5,Amber,Actual
+Y2 Q1,5,Personalisation,Conversion Rate (CVR),%,higher,3.0,4.2,3.8,3.7,Amber,Forecast
+Y2 Q2,6,Personalisation,Conversion Rate (CVR),%,higher,3.0,4.2,3.9,3.9,Green,Forecast
+Y2 Q3,7,Personalisation,Conversion Rate (CVR),%,higher,3.0,4.2,4.0,4.0,Green,Forecast
+Y2 Q4,8,Personalisation,Conversion Rate (CVR),%,higher,3.0,4.2,4.2,4.1,Amber,Forecast
+Y1 Q1,1,Personalisation,Average Order Value,usd,higher,45.0,52.0,45.0,45.0,Green,Actual
+Y1 Q2,2,Personalisation,Average Order Value,usd,higher,45.0,52.0,45.0,45.0,Green,Actual
+Y1 Q3,3,Personalisation,Average Order Value,usd,higher,45.0,52.0,47.0,47.0,Green,Actual
+Y1 Q4,4,Personalisation,Average Order Value,usd,higher,45.0,52.0,49.0,48.0,Amber,Actual
+Y2 Q1,5,Personalisation,Average Order Value,usd,higher,45.0,52.0,50.0,50.0,Green,Forecast
+Y2 Q2,6,Personalisation,Average Order Value,usd,higher,45.0,52.0,50.0,51.0,Green,Forecast
+Y2 Q3,7,Personalisation,Average Order Value,usd,higher,45.0,52.0,51.0,51.0,Green,Forecast
+Y2 Q4,8,Personalisation,Average Order Value,usd,higher,45.0,52.0,52.0,51.0,Amber,Forecast
+Y1 Q1,1,Customer Experience,Search Abandonment Index,index,lower,100.0,70.0,100.0,100.4,Amber,Actual
+Y1 Q2,2,Customer Experience,Search Abandonment Index,index,lower,100.0,70.0,95.0,94.4,Green,Actual
+Y1 Q3,3,Customer Experience,Search Abandonment Index,index,lower,100.0,70.0,90.0,90.7,Amber,Actual
+Y1 Q4,4,Customer Experience,Search Abandonment Index,index,lower,100.0,70.0,85.0,85.9,Amber,Actual
+Y2 Q1,5,Customer Experience,Search Abandonment Index,index,lower,100.0,70.0,81.2,81.0,Green,Forecast
+Y2 Q2,6,Customer Experience,Search Abandonment Index,index,lower,100.0,70.0,77.5,76.6,Green,Forecast
+Y2 Q3,7,Customer Experience,Search Abandonment Index,index,lower,100.0,70.0,73.8,73.5,Green,Forecast
+Y2 Q4,8,Customer Experience,Search Abandonment Index,index,lower,100.0,70.0,70.0,70.7,Amber,Forecast
+Y1 Q1,1,Customer Experience,Cart Recovery Rate,%,higher,0.0,5.0,0.0,0.0,Green,Actual
+Y1 Q2,2,Customer Experience,Cart Recovery Rate,%,higher,0.0,5.0,0.0,0.0,Green,Actual
+Y1 Q3,3,Customer Experience,Cart Recovery Rate,%,higher,0.0,5.0,0.0,0.0,Green,Actual
+Y1 Q4,4,Customer Experience,Cart Recovery Rate,%,higher,0.0,5.0,3.0,2.4,Red,Actual
+Y2 Q1,5,Customer Experience,Cart Recovery Rate,%,higher,0.0,5.0,3.5,2.9,Red,Forecast
+Y2 Q2,6,Customer Experience,Cart Recovery Rate,%,higher,0.0,5.0,4.0,3.3,Red,Forecast
+Y2 Q3,7,Customer Experience,Cart Recovery Rate,%,higher,0.0,5.0,4.5,3.7,Red,Forecast
+Y2 Q4,8,Customer Experience,Cart Recovery Rate,%,higher,0.0,5.0,5.0,4.1,Red,Forecast
+Y1 Q1,1,Customer Experience,Ticket Deflection Rate,%,higher,0.0,35.0,0.0,0.0,Green,Actual
+Y1 Q2,2,Customer Experience,Ticket Deflection Rate,%,higher,0.0,35.0,8.3,8.6,Green,Actual
+Y1 Q3,3,Customer Experience,Ticket Deflection Rate,%,higher,0.0,35.0,16.7,16.9,Green,Actual
+Y1 Q4,4,Customer Experience,Ticket Deflection Rate,%,higher,0.0,35.0,25.0,25.2,Green,Actual
+Y2 Q1,5,Customer Experience,Ticket Deflection Rate,%,higher,0.0,35.0,27.5,28.1,Green,Forecast
+Y2 Q2,6,Customer Experience,Ticket Deflection Rate,%,higher,0.0,35.0,30.0,31.0,Green,Forecast
+Y2 Q3,7,Customer Experience,Ticket Deflection Rate,%,higher,0.0,35.0,32.5,33.3,Green,Forecast
+Y2 Q4,8,Customer Experience,Ticket Deflection Rate,%,higher,0.0,35.0,35.0,35.4,Green,Forecast

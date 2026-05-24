@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p3_matrix",
+  "position": {
+    "x": 12,
+    "y": 140,
+    "z": 10,
+    "height": 540,
+    "width": 1256,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "workstreams"
+                    }
+                  },
+                  "Property": "workstream_name"
+                }
+              },
+              "queryRef": "workstreams.workstream_name",
+              "nativeQueryRef": "workstream_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "kpis_quarterly"
+                    }
+                  },
+                  "Property": "kpi_name"
+                }
+              },
+              "queryRef": "kpis_quarterly.kpi_name",
+              "nativeQueryRef": "kpi_name"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_quarter"
+                    }
+                  },
+                  "Property": "quarter"
+                }
+              },
+              "queryRef": "dim_quarter.quarter",
+              "nativeQueryRef": "quarter"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "kpis_quarterly"
+                        }
+                      },
+                      "Property": "actual_value"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(kpis_quarterly.actual_value)",
+              "nativeQueryRef": "actual_value"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

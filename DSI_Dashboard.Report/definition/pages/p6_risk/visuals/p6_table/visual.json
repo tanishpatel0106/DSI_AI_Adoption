@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p6_table",
+  "position": {
+    "x": 448,
+    "y": 140,
+    "z": 11,
+    "height": 540,
+    "width": 820,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "risks"
+                    }
+                  },
+                  "Property": "risk_id"
+                }
+              },
+              "queryRef": "risks.risk_id",
+              "nativeQueryRef": "risk_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "risks"
+                    }
+                  },
+                  "Property": "risk_name"
+                }
+              },
+              "queryRef": "risks.risk_name",
+              "nativeQueryRef": "risk_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "risks"
+                    }
+                  },
+                  "Property": "severity"
+                }
+              },
+              "queryRef": "risks.severity",
+              "nativeQueryRef": "severity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "risks"
+                    }
+                  },
+                  "Property": "risk_score"
+                }
+              },
+              "queryRef": "risks.risk_score",
+              "nativeQueryRef": "risk_score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "risks"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "risks.status",
+              "nativeQueryRef": "status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "risks"
+                    }
+                  },
+                  "Property": "owner"
+                }
+              },
+              "queryRef": "risks.owner",
+              "nativeQueryRef": "owner"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "risks"
+                    }
+                  },
+                  "Property": "quarter_due"
+                }
+              },
+              "queryRef": "risks.quarter_due",
+              "nativeQueryRef": "quarter_due"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

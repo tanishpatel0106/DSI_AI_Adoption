@@ -1,0 +1,71 @@
+table risks
+
+	column risk_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: risk_id
+
+	column risk_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: risk_name
+
+	column tier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: tier
+
+	column severity
+		dataType: string
+		summarizeBy: none
+		sourceColumn: severity
+
+	column likelihood
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: likelihood
+
+	column impact
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: impact
+
+	column risk_score
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: risk_score
+
+	column severity_rank
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: severity_rank
+
+	column mitigation
+		dataType: string
+		summarizeBy: none
+		sourceColumn: mitigation
+
+	column owner
+		dataType: string
+		summarizeBy: none
+		sourceColumn: owner
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	column quarter_due
+		dataType: string
+		summarizeBy: none
+		sourceColumn: quarter_due
+
+	partition risks = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\\risks.csv"),[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Promoted,{{"risk_id", type text}, {"risk_name", type text}, {"tier", type text}, {"severity", type text}, {"likelihood", Int64.Type}, {"impact", Int64.Type}, {"risk_score", Int64.Type}, {"severity_rank", Int64.Type}, {"mitigation", type text}, {"owner", type text}, {"status", type text}, {"quarter_due", type text}})
+			in
+			    Typed

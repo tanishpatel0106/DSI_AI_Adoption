@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p5_npv",
+  "position": {
+    "x": 278,
+    "y": 130,
+    "z": 9,
+    "height": 110,
+    "width": 242,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "financials_quarterly"
+                    }
+                  },
+                  "Property": "Expected NPV (3yr)"
+                }
+              },
+              "queryRef": "financials_quarterly.Expected NPV (3yr)",
+              "nativeQueryRef": "Expected NPV (3yr)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

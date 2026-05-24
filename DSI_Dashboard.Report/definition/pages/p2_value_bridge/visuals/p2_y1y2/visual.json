@@ -1,0 +1,70 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p2_y1y2",
+  "position": {
+    "x": 648,
+    "y": 140,
+    "z": 11,
+    "height": 540,
+    "width": 620,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "workstreams"
+                    }
+                  },
+                  "Property": "workstream_name"
+                }
+              },
+              "queryRef": "workstreams.workstream_name",
+              "nativeQueryRef": "workstream_name"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "financials_quarterly"
+                    }
+                  },
+                  "Property": "Y1 Uplift"
+                }
+              },
+              "queryRef": "financials_quarterly.Y1 Uplift",
+              "nativeQueryRef": "Y1 Uplift"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "financials_quarterly"
+                    }
+                  },
+                  "Property": "Y2 Uplift"
+                }
+              },
+              "queryRef": "financials_quarterly.Y2 Uplift",
+              "nativeQueryRef": "Y2 Uplift"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

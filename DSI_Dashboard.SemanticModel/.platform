@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "DSI_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fee824f6-5b95-4146-981a-1349c751ce13"
+  }
+}

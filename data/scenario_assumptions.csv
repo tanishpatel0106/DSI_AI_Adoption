@@ -1,0 +1,4 @@
+scenario,pricing_uplift_multiplier,trend_uplift_multiplier,personalization_uplift_multiplier,cx_uplift_multiplier,gross_margin_pct,discount_rate,adoption_rate,expected_revenue_uplift,expected_gp_uplift,expected_net_contribution,expected_revenue_roi,expected_npv_3yr
+Bear,0.6,0.5,0.7,0.65,0.38,0.15,0.65,10.79,4.1,0.1,2.7,3.19
+Base,1.0,1.0,1.0,1.0,0.4,0.12,1.0,16.5,6.6,2.6,4.12,5.75
+Bull,1.4,1.6,1.3,1.35,0.42,0.1,1.3,22.39,9.4,5.4,5.6,8.92

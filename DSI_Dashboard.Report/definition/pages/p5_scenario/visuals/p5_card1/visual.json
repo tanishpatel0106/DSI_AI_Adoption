@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p5_card1",
+  "position": {
+    "x": 528,
+    "y": 8,
+    "z": 2,
+    "height": 110,
+    "width": 242,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "financials_quarterly"
+                    }
+                  },
+                  "Property": "Scenario GP Uplift"
+                }
+              },
+              "queryRef": "financials_quarterly.Scenario GP Uplift",
+              "nativeQueryRef": "Scenario GP Uplift"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

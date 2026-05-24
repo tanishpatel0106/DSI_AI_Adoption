@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p2_bar",
+  "position": {
+    "x": 12,
+    "y": 140,
+    "z": 10,
+    "height": 540,
+    "width": 620,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "workstreams"
+                    }
+                  },
+                  "Property": "workstream_name"
+                }
+              },
+              "queryRef": "workstreams.workstream_name",
+              "nativeQueryRef": "workstream_name"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "financials_quarterly"
+                    }
+                  },
+                  "Property": "Total Revenue Uplift"
+                }
+              },
+              "queryRef": "financials_quarterly.Total Revenue Uplift",
+              "nativeQueryRef": "Total Revenue Uplift"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

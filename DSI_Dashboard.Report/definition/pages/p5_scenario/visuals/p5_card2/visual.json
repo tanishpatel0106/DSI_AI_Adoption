@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p5_card2",
+  "position": {
+    "x": 778,
+    "y": 8,
+    "z": 3,
+    "height": 110,
+    "width": 242,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "financials_quarterly"
+                    }
+                  },
+                  "Property": "Scenario Net Contribution"
+                }
+              },
+              "queryRef": "financials_quarterly.Scenario Net Contribution",
+              "nativeQueryRef": "Scenario Net Contribution"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,14 @@
+risk_id,risk_name,tier,severity,likelihood,impact,risk_score,severity_rank,mitigation,owner,status,quarter_due
+R01,Identity resolution < 85% — personalisation degrades,All tiers,High,4,4,16,3,Block feature-store GA until stitch target met; deterministic hashing; monthly match audits,Platform Pod,Mitigating,Y1 Q1
+R02,Privacy / consent violations (CCPA/CPRA/GDPR),All tiers,High,3,5,15,3,Legal review pre-launch each quarter; consent on every feature row; right-to-delete quarterly test,Legal + Platform,Mitigating,Y1 Q1
+R03,Elasticity estimates unstable (limited price variation),Forecasting & Pricing,High,4,4,16,3,Hierarchical pooling; intentional Wave-1 price experiments; category-mean fallback,Pricing Pod,Mitigating,Y1 Q2
+R04,Competitor scraper blocked or legally challenged,Forecasting & Pricing,Medium,3,4,12,2,Managed provider w/ legal coverage; diversify across 7 peers; ToS-compliant fallback,Pricing Pod,Monitoring,Y1 Q1
+R05,Bandit undesirable exploration on high-visibility SKUs,Forecasting & Pricing,Medium,3,4,12,2,Per-SKU exploration cap 5%; +/-5% price-change cap; top-50 merchandiser override; 2-wk shadow,Pricing Pod,Open,Y2 Q1
+R06,False-positive trend flags erode merchandiser trust,Trend Detection,High,4,3,12,3,Calibrate velocity threshold on backtest; cross-platform confirmation; track acceptance rate,Trends Pod,Mitigating,Y1 Q2
+R07,Model bias / discount cannibalisation,Personalisation,Medium,3,4,12,2,Quarterly fairness audit; SHAP explainability; loyal-cohort cannibalisation guard <5%,Personalisation Pod,Monitoring,Y1 Q3
+R08,Cart recovery discounts train deliberate abandonment,Customer Experience,Medium,3,4,12,2,LTV gate from Day 1; weekly deliberate-abandonment monitoring; T+1hr nudge w/ no discount,CX Pod,Mitigating,Y1 Q3
+R09,TFT training cost escalates with SKU count,Forecasting & Pricing,Medium,3,3,9,2,Staged rollout; monitor cost/lift; fall back to LightGBM ensemble if marginal lift <2pp,Platform Pod,Open,Y2 Q3
+R10,Regional deltas overfit small-sample stores,Forecasting & Pricing,Medium,3,3,9,2,Enforced min store-week count; auto fallback to regional prior when posterior width > threshold,Pricing Pod,Monitoring,Y2 Q1
+R11,Merchandiser adoption slower than modeled,Trend Detection,High,4,3,12,3,Embedded change management; merchandiser-built review UI; twice-weekly office hours (first 3 mo),Trends Pod,Mitigating,Y1 Q2
+R12,Model drift / data-quality regression over time,All tiers,Low,2,3,6,1,Evidently drift monitoring; automated retrain triggers; shadow + canary rollout,Platform Pod,Monitoring,Y1 Q4
+R13,Social-signal ingestion privacy / reputational exposure,Trend Detection,Low,2,4,8,1,Public-signal-only policy; no user-level profiling; quarterly legal + ethics review,Legal + Trends,Monitoring,Y1 Q2

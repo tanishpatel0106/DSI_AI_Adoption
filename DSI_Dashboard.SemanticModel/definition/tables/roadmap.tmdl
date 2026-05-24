@@ -1,0 +1,56 @@
+table roadmap
+
+	column quarter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column quarter_index
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: quarter_index
+
+	column workstream
+		dataType: string
+		summarizeBy: none
+		sourceColumn: workstream
+
+	column initiative
+		dataType: string
+		summarizeBy: none
+		sourceColumn: initiative
+
+	column owner
+		dataType: string
+		summarizeBy: none
+		sourceColumn: owner
+
+	column gate
+		dataType: string
+		summarizeBy: none
+		sourceColumn: gate
+
+	column planned_spend
+		dataType: double
+		summarizeBy: none
+		sourceColumn: planned_spend
+
+	column completion_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: completion_pct
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	partition roadmap = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\\roadmap.csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Promoted,{{"quarter", type text}, {"quarter_index", Int64.Type}, {"workstream", type text}, {"initiative", type text}, {"owner", type text}, {"gate", type text}, {"planned_spend", type number}, {"completion_pct", type number}, {"status", type text}})
+			in
+			    Typed

@@ -1,0 +1,160 @@
+table financials_quarterly
+
+	column quarter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter_num
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: quarter_num
+
+	column quarter_index
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: quarter_index
+
+	column workstream_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: workstream_id
+
+	column workstream
+		dataType: string
+		summarizeBy: none
+		sourceColumn: workstream
+
+	column data_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: data_type
+
+	column spend
+		dataType: double
+		summarizeBy: none
+		sourceColumn: spend
+
+	column revenue_uplift
+		dataType: double
+		summarizeBy: none
+		sourceColumn: revenue_uplift
+
+	column gross_margin_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: gross_margin_pct
+
+	column gross_profit_uplift
+		dataType: double
+		summarizeBy: none
+		sourceColumn: gross_profit_uplift
+
+	column net_contribution
+		dataType: double
+		summarizeBy: none
+		sourceColumn: net_contribution
+
+	measure 'Total Spend' = SUM(financials_quarterly[spend])
+		formatString: "\$#,0.0"
+
+	measure 'Total Revenue Uplift' = SUM(financials_quarterly[revenue_uplift])
+		formatString: "\$#,0.0"
+
+	measure 'Total GP Uplift' = SUM(financials_quarterly[gross_profit_uplift])
+		formatString: "\$#,0.0"
+
+	measure 'Net Contribution' = [Total GP Uplift] - [Total Spend]
+		formatString: "\$#,0.0"
+
+	measure 'Revenue ROI (gross x)' = DIVIDE([Total Revenue Uplift],[Total Spend])
+		formatString: "0.0\x"
+
+	measure 'Revenue ROI (net)' = DIVIDE([Total Revenue Uplift]-[Total Spend],[Total Spend])
+		formatString: "0.0\x"
+
+	measure 'GP ROI' = DIVIDE([Total GP Uplift],[Total Spend])
+		formatString: "0.00\x"
+
+	measure 'Y1 Uplift' = CALCULATE([Total Revenue Uplift],dim_quarter[year]=1)
+		formatString: "\$#,0.0"
+
+	measure 'Y2 Uplift' = CALCULATE([Total Revenue Uplift],dim_quarter[year]=2)
+		formatString: "\$#,0.0"
+
+	measure 'Cumulative Spend' = CALCULATE([Total Spend],FILTER(ALL(dim_quarter),dim_quarter[quarter_index]<=MAX(dim_quarter[quarter_index])))
+		formatString: "\$#,0.0"
+
+	measure 'Cumulative GP Uplift' = CALCULATE([Total GP Uplift],FILTER(ALL(dim_quarter),dim_quarter[quarter_index]<=MAX(dim_quarter[quarter_index])))
+		formatString: "\$#,0.0"
+
+	measure 'Cumulative Revenue Uplift' = CALCULATE([Total Revenue Uplift],FILTER(ALL(dim_quarter),dim_quarter[quarter_index]<=MAX(dim_quarter[quarter_index])))
+		formatString: "\$#,0.0"
+
+	measure 'Cumulative Net Contribution' = [Cumulative GP Uplift]-[Cumulative Spend]
+		formatString: "\$#,0.0"
+
+	measure 'Payback Quarter' = VAR T = ADDCOLUMNS(ALL(dim_quarter[quarter_index],dim_quarter[quarter]),"@cumGP",CALCULATE([Total GP Uplift],FILTER(ALL(dim_quarter),dim_quarter[quarter_index]<=EARLIER(dim_quarter[quarter_index]))),"@cumSp",CALCULATE([Total Spend],FILTER(ALL(dim_quarter),dim_quarter[quarter_index]<=EARLIER(dim_quarter[quarter_index])))) RETURN MINX(FILTER(T,[@cumGP]>=[@cumSp]),dim_quarter[quarter])
+
+	measure 'Gates Green' = CALCULATE(COUNTROWS(kpis_quarterly),kpis_quarterly[gate_status]="Green")
+
+	measure 'Gates Amber' = CALCULATE(COUNTROWS(kpis_quarterly),kpis_quarterly[gate_status]="Amber")
+
+	measure 'Gates Red' = CALCULATE(COUNTROWS(kpis_quarterly),kpis_quarterly[gate_status]="Red")
+
+	measure 'Gate Color Code' = SWITCH(SELECTEDVALUE(kpis_quarterly[gate_status]),"Green",3,"Amber",2,"Red",1,0)
+
+	measure 'Roadmap Completion %' = AVERAGE(roadmap[completion_pct])/100
+		formatString: "0.0%"
+
+	measure 'Initiatives Total' = COUNTROWS(roadmap)
+
+	measure 'Initiatives Complete' = CALCULATE(COUNTROWS(roadmap),roadmap[status]="Complete")
+
+	measure 'Risk Count' = COUNTROWS(risks)
+
+	measure 'Open High Risks' = CALCULATE(COUNTROWS(risks),risks[severity]="High",OR(risks[status]="Open",risks[status]="Mitigating"))
+
+	measure 'Avg Risk Score' = AVERAGE(risks[risk_score])
+		formatString: "0.0"
+
+	measure 'Sel Pricing Mult' = SELECTEDVALUE(scenario_assumptions[pricing_uplift_multiplier],1)
+
+	measure 'Sel Trend Mult' = SELECTEDVALUE(scenario_assumptions[trend_uplift_multiplier],1)
+
+	measure 'Sel Pers Mult' = SELECTEDVALUE(scenario_assumptions[personalization_uplift_multiplier],1)
+
+	measure 'Sel CX Mult' = SELECTEDVALUE(scenario_assumptions[cx_uplift_multiplier],1)
+
+	measure 'Sel GM' = SELECTEDVALUE(scenario_assumptions[gross_margin_pct],0.40)
+		formatString: "0.0%"
+
+	measure 'Scenario Revenue Uplift' = SUMX(workstreams,workstreams[total_uplift]*SWITCH(workstreams[workstream_name],"Forecasting & Pricing",[Sel Pricing Mult],"Trend Detection",[Sel Trend Mult],"Personalisation",[Sel Pers Mult],"Customer Experience",[Sel CX Mult],1))
+		formatString: "\$#,0.0"
+
+	measure 'Scenario GP Uplift' = [Scenario Revenue Uplift]*[Sel GM]
+		formatString: "\$#,0.0"
+
+	measure 'Scenario Net Contribution' = [Scenario GP Uplift]-[Total Spend]
+		formatString: "\$#,0.0"
+
+	measure 'Scenario Revenue ROI' = DIVIDE([Scenario Revenue Uplift],[Total Spend])
+		formatString: "0.0\x"
+
+	measure 'Expected NPV (3yr)' = SUM(scenario_assumptions[expected_npv_3yr])
+		formatString: "\$#,0.0"
+
+	partition financials_quarterly = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\\financials_quarterly.csv"),[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Promoted,{{"quarter", type text}, {"year", Int64.Type}, {"quarter_num", Int64.Type}, {"quarter_index", Int64.Type}, {"workstream_id", type text}, {"workstream", type text}, {"data_type", type text}, {"spend", type number}, {"revenue_uplift", type number}, {"gross_margin_pct", type number}, {"gross_profit_uplift", type number}, {"net_contribution", type number}})
+			in
+			    Typed

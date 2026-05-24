@@ -1,0 +1,16 @@
+relationship 16c5305b-685b-4155-85e6-d2b0b26667b0
+	fromColumn: financials_quarterly.quarter_index
+	toColumn: dim_quarter.quarter_index
+
+relationship ea205289-2506-4e04-9c79-4dbb725a22de
+	fromColumn: kpis_quarterly.quarter_index
+	toColumn: dim_quarter.quarter_index
+
+relationship 76944929-d373-4630-8e05-511efc030246
+	fromColumn: roadmap.quarter_index
+	toColumn: dim_quarter.quarter_index
+
+relationship 7db94a50-b870-4c30-b891-d1b730e2a915
+	fromColumn: financials_quarterly.workstream_id
+	toColumn: workstreams.workstream_id
+

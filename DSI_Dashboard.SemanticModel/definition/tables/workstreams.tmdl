@@ -1,0 +1,66 @@
+table workstreams
+
+	column workstream_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: workstream_id
+
+	column workstream_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: workstream_name
+
+	column business_problem
+		dataType: string
+		summarizeBy: none
+		sourceColumn: business_problem
+
+	column model_stack
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model_stack
+
+	column primary_kpi
+		dataType: string
+		summarizeBy: none
+		sourceColumn: primary_kpi
+
+	column owner
+		dataType: string
+		summarizeBy: none
+		sourceColumn: owner
+
+	column year_1_uplift
+		dataType: double
+		summarizeBy: none
+		sourceColumn: year_1_uplift
+
+	column year_2_uplift
+		dataType: double
+		summarizeBy: none
+		sourceColumn: year_2_uplift
+
+	column total_uplift
+		dataType: double
+		summarizeBy: none
+		sourceColumn: total_uplift
+
+	column total_spend
+		dataType: double
+		summarizeBy: none
+		sourceColumn: total_spend
+
+	column health
+		dataType: string
+		summarizeBy: none
+		sourceColumn: health
+
+	partition workstreams = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\\workstreams.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Promoted,{{"workstream_id", type text}, {"workstream_name", type text}, {"business_problem", type text}, {"model_stack", type text}, {"primary_kpi", type text}, {"owner", type text}, {"year_1_uplift", type number}, {"year_2_uplift", type number}, {"total_uplift", type number}, {"total_spend", type number}, {"health", type text}})
+			in
+			    Typed

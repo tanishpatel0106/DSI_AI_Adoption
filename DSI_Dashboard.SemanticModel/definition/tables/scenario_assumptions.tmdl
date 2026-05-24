@@ -1,0 +1,76 @@
+table scenario_assumptions
+
+	column scenario
+		dataType: string
+		summarizeBy: none
+		sourceColumn: scenario
+
+	column pricing_uplift_multiplier
+		dataType: double
+		summarizeBy: none
+		sourceColumn: pricing_uplift_multiplier
+
+	column trend_uplift_multiplier
+		dataType: double
+		summarizeBy: none
+		sourceColumn: trend_uplift_multiplier
+
+	column personalization_uplift_multiplier
+		dataType: double
+		summarizeBy: none
+		sourceColumn: personalization_uplift_multiplier
+
+	column cx_uplift_multiplier
+		dataType: double
+		summarizeBy: none
+		sourceColumn: cx_uplift_multiplier
+
+	column gross_margin_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: gross_margin_pct
+
+	column discount_rate
+		dataType: double
+		summarizeBy: none
+		sourceColumn: discount_rate
+
+	column adoption_rate
+		dataType: double
+		summarizeBy: none
+		sourceColumn: adoption_rate
+
+	column expected_revenue_uplift
+		dataType: double
+		summarizeBy: none
+		sourceColumn: expected_revenue_uplift
+
+	column expected_gp_uplift
+		dataType: double
+		summarizeBy: none
+		sourceColumn: expected_gp_uplift
+
+	column expected_net_contribution
+		dataType: double
+		summarizeBy: none
+		sourceColumn: expected_net_contribution
+
+	column expected_revenue_roi
+		dataType: double
+		summarizeBy: none
+		sourceColumn: expected_revenue_roi
+
+	column expected_npv_3yr
+		dataType: double
+		summarizeBy: none
+		sourceColumn: expected_npv_3yr
+
+	partition scenario_assumptions = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\\scenario_assumptions.csv"),[Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Promoted,{{"scenario", type text}, {"pricing_uplift_multiplier", type number}, {"trend_uplift_multiplier", type number}, {"personalization_uplift_multiplier", type number}, {"cx_uplift_multiplier", type number}, {"gross_margin_pct", type number}, {"discount_rate", type number}, {"adoption_rate", type number}, {"expected_revenue_uplift", type number}, {"expected_gp_uplift", type number}, {"expected_net_contribution", type number}, {"expected_revenue_roi", type number}, {"expected_npv_3yr", type number}})
+			in
+			    Typed

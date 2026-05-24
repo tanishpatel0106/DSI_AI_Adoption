@@ -1,0 +1,5 @@
+workstream_id,workstream_name,business_problem,model_stack,primary_kpi,owner,year_1_uplift,year_2_uplift,total_uplift,total_spend,health
+WS01,Forecasting & Pricing,"Stagnant pricing, competitor blindness, weak regional demand signal",Bayesian log-log elasticity + SHAP; Prophet+LGBM -> TFT; LinUCB bandit,Forecast MAPE / GM%,Pricing Pod (2 DS + 1 Mkt),0.303,1.197,1.5,1.0,Amber
+WS02,Trend Detection,No mechanism to catch rising customer trends before competitors,BERTopic + velocity filter; SKU feasibility x margin gate,Trend precision (>60%),Trends Pod (1 DS + 1 Mkt),0.286,1.513,1.799,0.6,Amber
+WS03,Personalisation,"Generic marketing, opaque segments, weak lifecycle",ALS/item2vec -> two-tower ranker; BG/NBD CLTV; uplift + bandits,Repeat rate / CLTV,Personalisation Pod (4 DS + 2 Mkt),1.37,6.831,8.201,1.5,Green
+WS04,Customer Experience,"Weak search, no recs, low cart-to-buy, VoC underutilised",BM25+bi-encoder hybrid; DeepHit cart recovery; LLM VoC; RAG support,Search abandon / cart recovery,CX Pod (2 DS + 1 Mkt),0.891,4.109,5.0,0.9,Green

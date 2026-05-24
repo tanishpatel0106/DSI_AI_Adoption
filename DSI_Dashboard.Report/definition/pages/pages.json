@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "p1_control_tower",
+    "p2_value_bridge",
+    "p3_kpi_gates",
+    "p4_roadmap",
+    "p5_scenario",
+    "p6_risk"
+  ],
+  "activePageName": "p1_control_tower"
+}

@@ -1,0 +1,6 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+
+	annotation PBI_QueryOrder = ["DataFolder","dim_quarter","workstreams","financials_quarterly","kpis_quarterly","roadmap","risks","scenario_assumptions"]
